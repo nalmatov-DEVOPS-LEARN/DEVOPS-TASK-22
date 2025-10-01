@@ -4,7 +4,9 @@
 
 1. Connect postgresql:
 
-> sudo docker network create devnet
+```console
+sudo docker network create devnet
+```
 
 ```console
 sudo docker run -d --name db \
@@ -23,9 +25,8 @@ sudo docker run -d --name backend \
   --network devnet \
   -p 8000:8000 \
   nalmatov/hello-backend
-``
+```
 
 ### Results
 
 ![Screenshot image](/images/results.png "Results screen")
-```
