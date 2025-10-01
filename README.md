@@ -24,7 +24,15 @@ sudo docker run -d --name db \
 sudo docker run -d --name backend \
   --network devnet \
   -p 8000:8000 \
-  nalmatov/hello-backend
+  nalmatov/hello-backend:latest
+```
+
+3. Run frontend:
+
+```console
+sudo docker run -d --name frontend \
+  -p 80:80 \
+  nalmatov/hello-frontend:latest
 ```
 
 ### Results
