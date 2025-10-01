@@ -1,7 +1,7 @@
 import dotenv from "dotenv";
 import { Router } from 'express';
 import { EC2Client, RunInstancesCommand, TerminateInstancesCommand } from "@aws-sdk/client-ec2";
-import { addInstance, deleteInstance } from '../db/instances.js';
+import { addInstance, deleteInstance, getAllInstances } from '../db/migrations.js';
 
 dotenv.config();
 
@@ -51,6 +51,15 @@ router.delete("/terminate/:id", async (req, res) => {
     res.json({ message: 'Successfully terminated!' });
   } catch (err) {
     res.status(500).json({ error: err.message });
+  }
+});
+
+router.get('/instances', async (req, res) => {
+  try {
+    const instances = await getAllInstances();
+    res.json({ instances });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to fetch instances' });
   }
 });
 

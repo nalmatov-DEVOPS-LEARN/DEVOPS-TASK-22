@@ -1,4 +1,4 @@
-import { pool } from './index';
+import { pool } from './index.js';
 
 export async function addInstance(instanceId) {
   const query = 'INSERT INTO instances (instance_id) VALUES ($1) RETURNING *';
@@ -15,8 +15,8 @@ export async function deleteInstance(instanceId) {
 }
 
 export async function getAllInstances() {
-  const result = await pool.query('SELECT * FROM instances');
-  return result.rows;
+  const res = await pool.query('SELECT * FROM instances ORDER BY created_at DESC');
+  return res.rows;
 }
 
 export const createTable = async () => {
@@ -33,7 +33,5 @@ export const createTable = async () => {
     console.log("Table \"instances\" has been created or already exists.");
   } catch (err) {
     console.error("Error creating table:", err.message);
-  } finally {
-    await pool.end();
   }
 };

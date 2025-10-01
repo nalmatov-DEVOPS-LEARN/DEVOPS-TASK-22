@@ -2,9 +2,9 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from "dotenv";
 // routes
-import helloRoutes from './routes/hello';
-import awsRoutes from './routes/aws';
-import { createTable } from './db/migrations';
+import helloRoutes from './routes/hello.js';
+import awsRoutes from './routes/aws.js';
+import { createTable } from './db/migrations.js';
 
 dotenv.config();
 
