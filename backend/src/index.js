@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 // routes
 import helloRoutes from './routes/hello.js';
 import awsRoutes from './routes/aws.js';
+// db
 import { createTable } from './db/migrations.js';
 
 dotenv.config();
