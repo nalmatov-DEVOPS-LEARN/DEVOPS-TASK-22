@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 // routes
 import helloRoutes from './routes/hello';
 import awsRoutes from './routes/aws';
+import { createTable } from './db/migrations';
 
 dotenv.config();
 
@@ -16,6 +17,7 @@ app.use(express.json());
 app.use('/api/hello/', helloRoutes);
 app.use('/api/aws/vm/', awsRoutes);
 
-app.listen(PORT, '0.0.0.0', () => {
+app.listen(PORT, '0.0.0.0', async () => {
+  await createTable();
   console.log(`Server running on: http://localhost:${PORT}`)
 });
